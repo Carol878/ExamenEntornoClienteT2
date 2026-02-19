@@ -1,0 +1,25 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Listado de Series</h2>
+  
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let serie of listaSeries">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">{{ serie.title }}</h5>
+          <p class="card-text text-muted">
+            Creador: {{ serie.creator }}
+          </p>
+          <div class="mt-auto">
+            <span class="badge bg-warning text-dark fs-6">
+               Rating: {{ serie.rating }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-12" *ngIf="listaSeries.length === 0">
+      <div class="alert alert-info">Cargando series o lista vacía...</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow p-4">
+      <h2 class="text-center mb-4">Nueva Serie</h2>
+      
+      <form [formGroup]="serieForm" (ngSubmit)="onSubmit()">
+        
+        <div class="mb-3">
+          <label for="titleInput" class="form-label">Título de la serie</label>
+          <input type="text" 
+                 id="titleInput"
+                 formControlName="title" 
+                 placeholder="Ej: Stranger Things"
+                 class="form-control" 
+                 [class.is-invalid]="serieForm.get('title')?.invalid && serieForm.get('title')?.touched">
+          <div class="invalid-feedback">El título es obligatorio (mín. 3 caracteres).</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="channelInput" class="form-label">Canal / Plataforma</label>
+          <input type="text" 
+                 id="channelInput"
+                 formControlName="channel" 
+                 placeholder="Ej: Netflix, HBO..."
+                 class="form-control"
+                 [class.is-invalid]="serieForm.get('channel')?.invalid && serieForm.get('channel')?.touched">
+          <div class="invalid-feedback">El canal es obligatorio.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="ratingInput" class="form-label">Puntuación (0 al 10)</label>
+          <input type="number" 
+                 id="ratingInput"
+                 formControlName="rating" 
+                 placeholder="9.5"
+                 class="form-control"
+                 [class.is-invalid]="serieForm.get('rating')?.invalid && serieForm.get('rating')?.touched">
+          <div class="invalid-feedback">Debe ser un número entre 0 y 10.</div>
+        </div>
+
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="serieForm.invalid">
+            Guardar Serie
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
